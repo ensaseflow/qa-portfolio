@@ -1,0 +1,12 @@
+# Dependencies and local browser runtime
+node_modules/
+.browser-cache/
+.testplane/
+
+# Local secrets and operating system files
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Saved evidence is intentionally included in the repository.
