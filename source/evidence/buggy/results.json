@@ -1,0 +1,37 @@
+{
+  "mode": "buggy",
+  "startedAt": "2026-12-04T13:24:36.726Z",
+  "environment": {
+    "node": "v24.22.1",
+    "testplane": "9.7.5",
+    "typescript": "5.9.3",
+    "platform": "darwin",
+    "arch": "arm64",
+    "viewport": "390x844",
+    "realDevice": false,
+    "chrome": "158.0.8127.108",
+    "chromeDriver": "158.0.8127.107"
+  },
+  "passed": 3,
+  "failed": 1,
+  "tests": [
+    {
+      "title": "Pocket QA — session lifecycle UI-01: valid login and session persistence after refresh",
+      "status": "passed"
+    },
+    {
+      "title": "Pocket QA — session lifecycle UI-02: wrong password is rejected without opening account",
+      "status": "passed"
+    },
+    {
+      "title": "Pocket QA — session lifecycle UI-03: native required validation blocks empty credentials",
+      "status": "passed"
+    },
+    {
+      "title": "Pocket QA — session lifecycle UI-04: logout followed by refresh keeps the user signed out",
+      "status": "failed",
+      "error": "After logout and reload the account must stay inaccessible\n\ntrue !== false\n"
+    }
+  ],
+  "finishedAt": "2026-12-04T13:24:42.819Z"
+}

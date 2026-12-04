@@ -1,0 +1,78 @@
+{
+  "mode": "buggy",
+  "steps": [
+    {
+      "label": "Before login",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 401,
+      "body": {
+        "message": "Требуется вход."
+      },
+      "setCookie": null
+    },
+    {
+      "label": "Login",
+      "method": "POST",
+      "route": "/api/login",
+      "status": 200,
+      "body": {
+        "user": {
+          "email": "qa@example.test",
+          "name": "Тестовый пользователь"
+        }
+      },
+      "setCookie": "qa_demo_session=[redacted]; HttpOnly; SameSite=Strict; Path=/; Max-Age=1800"
+    },
+    {
+      "label": "Authenticated",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 200,
+      "body": {
+        "user": {
+          "email": "qa@example.test",
+          "name": "Тестовый пользователь"
+        }
+      },
+      "setCookie": null
+    },
+    {
+      "label": "Logout",
+      "method": "POST",
+      "route": "/api/logout",
+      "status": 200,
+      "body": {
+        "ok": true
+      },
+      "setCookie": null
+    },
+    {
+      "label": "Replay old cookie after logout",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 200,
+      "body": {
+        "user": {
+          "email": "qa@example.test",
+          "name": "Тестовый пользователь"
+        }
+      },
+      "setCookie": null
+    },
+    {
+      "label": "No cookie after logout",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 401,
+      "body": {
+        "message": "Требуется вход."
+      },
+      "setCookie": null
+    }
+  ],
+  "expectedReplayStatus": 401,
+  "actualReplayStatus": 200,
+  "passed": false,
+  "cookieValuesRedacted": true
+}

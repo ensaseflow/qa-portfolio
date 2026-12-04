@@ -1,0 +1,22 @@
+{
+  "name": "sablin-qa-session-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Учебный QA-проект: авторизация, диагностика дефекта выхода и ретест. Подготовлен с AI.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node scripts/run-suite.cjs fixed",
+    "test:bug": "node scripts/run-suite.cjs buggy",
+    "test:all": "node scripts/run-suite.cjs both",
+    "check:types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "testplane": "9.7.5",
+    "typescript": "5.9.3",
+    "@puppeteer/browsers": "3.0.4"
+  },
+  "type": "module"
+}

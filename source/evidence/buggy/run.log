@@ -1,0 +1,4 @@
+Pocket QA 1.0.0 | buggy | http://127.0.0.1:4178
+API replay after logout: HTTP 200; expected HTTP 401
+[16:24:37 +0300] testplane: you may install @swc/core for significantly faster reading of typescript tests.
+RESULT buggy: 3 passed, 1 failed

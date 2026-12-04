@@ -1,0 +1,4 @@
+Pocket QA 1.0.0 | fixed | http://127.0.0.1:4178
+API replay after logout: HTTP 401; expected HTTP 401
+[16:24:43 +0300] testplane: you may install @swc/core for significantly faster reading of typescript tests.
+RESULT fixed: 4 passed, 0 failed

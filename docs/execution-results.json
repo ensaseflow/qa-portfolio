@@ -1,0 +1,220 @@
+{
+  "title": "Фактические результаты учебного QA-кейса",
+  "date": "2026-12-04",
+  "timezone": "Europe/Moscow",
+  "generated_from": "Сохранённые результаты финального прогона и проверенный код tests/auth.testplane.ts; не промежуточные файлы.",
+  "educational_project": true,
+  "artificial_defect": true,
+  "prepared_with_ai": true,
+  "run": {
+    "buggy": {
+      "ui_passed": 3,
+      "ui_failed": 1,
+      "started_at": "2026-12-04T16:24:36.726+03:00",
+      "finished_at": "2026-12-04T16:24:42.819+03:00",
+      "ui_logout_attempts": 1,
+      "api_replay_attempts": 1
+    },
+    "fixed": {
+      "ui_passed": 4,
+      "ui_failed": 0,
+      "started_at": "2026-12-04T16:24:42.878+03:00",
+      "finished_at": "2026-12-04T16:24:48.743+03:00",
+      "ui_logout_attempts": 1,
+      "api_replay_attempts": 1
+    }
+  },
+  "environment": {
+    "platform": "macOS / darwin arm64",
+    "os_version": "not captured",
+    "node": "24.22.1",
+    "testplane": "9.7.5",
+    "typescript": "5.9.3",
+    "chrome": "158.0.8127.108",
+    "chromeDriver": "158.0.8127.107",
+    "viewport_css_px": "390x844",
+    "headless": true,
+    "real_device": false,
+    "project_version": "1.0.0"
+  },
+  "coverage_legend": {
+    "full": "Весь ожидаемый результат проверки покрыт указанными выполненными UI/API шагами. Успех или дефект указаны отдельно.",
+    "partial": "Выполнена лишь часть проверки; partial_passed относится только к перечисленной части.",
+    "not_run": "Проверка не выполнена; чтение реализации не считается прогоном."
+  },
+  "summary": {
+    "planned_checks": 16,
+    "fully_covered_checks": 8,
+    "partially_covered_checks": 2,
+    "not_run_checks": 6,
+    "note": "Это покрытие чек-листа, не число тестов. Выполнены четыре UI-теста в каждом из двух режимов и отдельная последовательность API-диагностики. Полный регресс всех 16 проверок не заявляется."
+  },
+  "cases": [
+    {
+      "checklist_id": "AUTH-01",
+      "coverage": "full",
+      "buggy": "passed",
+      "fixed": "passed",
+      "basis": "beforeEach очищает cookie и ждёт форму входа; UI-03 подтверждает скрытый кабинет; отдельная HTTP-диагностика до входа получает 401.",
+      "evidence": [
+        "../source/evidence/buggy/results.json",
+        "../source/evidence/fixed/results.json",
+        "../source/evidence/buggy/api-diagnostics.json",
+        "../source/evidence/fixed/api-diagnostics.json"
+      ]
+    },
+    {
+      "checklist_id": "AUTH-02",
+      "coverage": "full",
+      "buggy": "passed",
+      "fixed": "passed",
+      "basis": "UI-01 проверяет кабинет и email после валидного входа.",
+      "evidence": [
+        "../source/evidence/buggy/results.json",
+        "../source/evidence/fixed/results.json"
+      ]
+    },
+    {
+      "checklist_id": "AUTH-03",
+      "coverage": "full",
+      "buggy": "passed",
+      "fixed": "passed",
+      "basis": "UI-02 проверяет общее сообщение об ошибке и скрытый кабинет для неверного пароля.",
+      "evidence": [
+        "../source/evidence/buggy/results.json",
+        "../source/evidence/fixed/results.json"
+      ]
+    },
+    {
+      "checklist_id": "AUTH-04",
+      "coverage": "not_run",
+      "buggy": "not_run",
+      "fixed": "not_run",
+      "basis": "Нет выполненного сценария неизвестного email.",
+      "evidence": []
+    },
+    {
+      "checklist_id": "AUTH-05",
+      "coverage": "partial",
+      "buggy": "partial_passed",
+      "fixed": "partial_passed",
+      "basis": "UI-03 проверяет valueMissing обоих полей, невалидность формы и скрытый кабинет.",
+      "evidence": [
+        "../source/evidence/buggy/results.json",
+        "../source/evidence/fixed/results.json"
+      ],
+      "remaining": "Видимость нативной подсказки и перевод фокуса отдельно не проверены."
+    },
+    {
+      "checklist_id": "AUTH-06",
+      "coverage": "not_run",
+      "buggy": "not_run",
+      "fixed": "not_run",
+      "basis": "Нет выполненного сценария с заполненным только email.",
+      "evidence": []
+    },
+    {
+      "checklist_id": "AUTH-07",
+      "coverage": "not_run",
+      "buggy": "not_run",
+      "fixed": "not_run",
+      "basis": "Нет выполненного сценария с заполненным только паролем.",
+      "evidence": []
+    },
+    {
+      "checklist_id": "AUTH-08",
+      "coverage": "not_run",
+      "buggy": "not_run",
+      "fixed": "not_run",
+      "basis": "Наличие type=email подтверждено кодом; ввод неверного формата в прогоне отсутствует.",
+      "evidence": []
+    },
+    {
+      "checklist_id": "AUTH-09",
+      "coverage": "full",
+      "buggy": "passed",
+      "fixed": "passed",
+      "basis": "UI-01 обновляет страницу после входа и повторно проверяет кабинет и email.",
+      "evidence": [
+        "../source/evidence/buggy/results.json",
+        "../source/evidence/fixed/results.json"
+      ]
+    },
+    {
+      "checklist_id": "AUTH-10",
+      "coverage": "full",
+      "buggy": "failed",
+      "fixed": "passed",
+      "basis": "UI-04 подтверждает форму после выхода. HTTP-диагностика со старой cookie после logout: buggy 200 с пользователем, fixed 401.",
+      "evidence": [
+        "../source/evidence/buggy/04-after-logout.png",
+        "../source/evidence/fixed/04-after-logout.png",
+        "../source/evidence/buggy/api-diagnostics.json",
+        "../source/evidence/fixed/api-diagnostics.json"
+      ]
+    },
+    {
+      "checklist_id": "AUTH-11",
+      "coverage": "full",
+      "buggy": "failed",
+      "fixed": "passed",
+      "basis": "UI-04: после logout+reload кабинет восстановился в buggy; fixed сохранил форму входа.",
+      "evidence": [
+        "../source/evidence/buggy/results.json",
+        "../source/evidence/fixed/results.json",
+        "../source/evidence/buggy/05-after-logout-refresh.png",
+        "../source/evidence/fixed/05-after-logout-refresh.png"
+      ]
+    },
+    {
+      "checklist_id": "AUTH-12",
+      "coverage": "not_run",
+      "buggy": "not_run",
+      "fixed": "not_run",
+      "basis": "Навигация назад/вперёд не выполнялась в сохранённом прогоне.",
+      "evidence": []
+    },
+    {
+      "checklist_id": "AUTH-13",
+      "coverage": "full",
+      "buggy": "passed",
+      "fixed": "passed",
+      "basis": "Отдельная HTTP-диагностика до входа и без cookie после выхода получает 401 без данных пользователя.",
+      "evidence": [
+        "../source/evidence/buggy/api-diagnostics.json",
+        "../source/evidence/fixed/api-diagnostics.json"
+      ]
+    },
+    {
+      "checklist_id": "AUTH-14",
+      "coverage": "full",
+      "buggy": "failed",
+      "fixed": "passed",
+      "basis": "Повтор GET /api/me со старой cookie после logout: buggy HTTP 200 с данными пользователя; fixed HTTP 401 без них.",
+      "evidence": [
+        "../source/evidence/buggy/api-diagnostics.json",
+        "../source/evidence/fixed/api-diagnostics.json"
+      ]
+    },
+    {
+      "checklist_id": "MOB-01",
+      "coverage": "partial",
+      "buggy": "partial_passed",
+      "fixed": "partial_passed",
+      "basis": "UI-01 проверяет innerWidth=390, innerHeight=844 и scrollWidth=viewportWidth=390 в кабинете.",
+      "evidence": [
+        "../source/evidence/buggy/browser.json",
+        "../source/evidence/fixed/browser.json"
+      ],
+      "remaining": "Не выполнена полная проверка компоновки формы и ошибки, перекрытия элементов и доступности каждого действия."
+    },
+    {
+      "checklist_id": "MOB-02",
+      "coverage": "not_run",
+      "buggy": "not_run",
+      "fixed": "not_run",
+      "basis": "Tab/Enter и видимость фокуса не проверялись. type=password в HTML не заменяет выполнение всего сценария.",
+      "evidence": []
+    }
+  ]
+}

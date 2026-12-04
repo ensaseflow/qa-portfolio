@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket QA — учебный стенд</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#17283a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}main{max-width:440px;margin:auto;padding:28px 20px 24px}.brand{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:1.8px;font-weight:800}.brand span{color:#657b8c;font-size:10px;letter-spacing:1px}.eyebrow{margin:36px 0 10px;color:#427b78;font-size:10px;font-weight:800;letter-spacing:1.8px}h1{font-size:32px;line-height:1.15;letter-spacing:-.7px;margin:0 0 12px}.lead{color:#5e7080;font-size:14px;line-height:1.6;margin:0 0 25px}.card{padding:24px;background:#fff;border:1px solid #dfe7ed;border-radius:20px;box-shadow:0 12px 32px #23405c08}label{display:block;font-size:12px;font-weight:650;margin-bottom:8px}input{width:100%;height:46px;padding:0 12px;border:1px solid #cbd6df;border-radius:9px;font-size:15px;background:#fff;color:#17283a;margin-bottom:19px}input:focus{outline:2px solid #3d9b8e;outline-offset:1px}button{width:100%;min-height:46px;border:0;border-radius:10px;background:#184e5b;color:white;font-size:14px;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.error{font-size:12px;line-height:1.5;color:#a33039;background:#fff2f1;padding:10px;border-radius:8px;margin:0 0 16px}.error:empty{display:none}.helper{margin-top:22px;border-top:1px solid #e3eaee;padding-top:16px;color:#657b8c;font-size:11px;line-height:1.7;word-break:break-word}.helper code{color:#334f61}footer{margin-top:22px;font-size:10px;color:#768895;line-height:1.6}.mode{display:inline-block;font-size:10px;letter-spacing:.5px;padding:5px 8px;border-radius:5px;background:#dcece7;color:#235d4c;font-weight:700}.mode[data-mode=buggy]{background:#fae3d8;color:#8f4c2b}.avatar{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#dfefeb;color:#2d7567;font-size:26px;margin-bottom:16px}h2{font-size:23px;margin:0 0 9px}.email{font-size:13px;color:#617788;margin-bottom:25px;word-break:break-word}.row{display:flex;justify-content:space-between;border-top:1px solid #e8edef;padding:14px 0;font-size:12px}.ok{color:#2c7967;font-weight:650}.note{font-size:12px;color:#607887;line-height:1.6;margin:18px 0 22px}.hidden{display:none!important}.loading{padding:48px 0;color:#627c8d}
+  </style>
+</head>
+<body>
+  <main>
+    <header class="brand">POCKET / QA <span>SESSION LAB</span></header>
+    <p class="eyebrow">MOBILE WEB · УЧЕБНЫЙ СТЕНД</p>
+    <h1>Проверяем<br>жизненный цикл сессии</h1>
+    <p class="lead">Вход, проверка данных и безопасное завершение тестовой сессии.</p>
+    <div id="loading" class="loading">Загружаем состояние…</div>
+    <section id="login-view" class="card hidden" aria-label="Вход">
+      <form id="login-form">
+        <label for="email">Email</label>
+        <input id="email" data-testid="email" name="email" type="email" autocomplete="username" placeholder="qa@example.test" required>
+        <label for="password">Пароль</label>
+        <input id="password" data-testid="password" name="password" type="password" autocomplete="current-password" placeholder="Введите тестовый пароль" required>
+        <p id="error" class="error" role="alert" aria-live="polite"></p>
+        <button id="login-button" type="submit">Войти</button>
+      </form>
+      <div class="helper">Только вымышленные данные:<br><code>qa@example.test</code> · <code>DemoPass123!</code></div>
+    </section>
+    <section id="account-view" class="card hidden" aria-label="Личный кабинет">
+      <div class="avatar" aria-hidden="true">✓</div>
+      <h2 id="account-title">Личный кабинет</h2>
+      <div class="email" id="account-email"></div>
+      <div class="row"><span>Состояние сессии</span><span class="ok">Активна</span></div>
+      <p class="note">После выхода обновите страницу. При корректной работе доступ к кабинету должен завершиться.</p>
+      <button id="logout-button" type="button">Выйти</button>
+    </section>
+    <footer><span class="mode" data-mode="__MODE__">РЕЖИМ: __MODE__</span><p>Учебный проект, подготовлен с AI.<br>В режиме buggy дефект выхода внесён намеренно.<br>Демонстрация не предназначена для реальных аккаунтов.</p></footer>
+  </main>
+  <script>
+    const loginView = document.querySelector('#login-view');
+    const accountView = document.querySelector('#account-view');
+    const error = document.querySelector('#error');
+    function showLogin() { loginView.classList.remove('hidden'); accountView.classList.add('hidden'); document.querySelector('#loading').classList.add('hidden'); }
+    function showAccount(user) { document.querySelector('#account-email').textContent = user.email; accountView.classList.remove('hidden'); loginView.classList.add('hidden'); document.querySelector('#loading').classList.add('hidden'); }
+    async function hydrate() { const response = await fetch('/api/me', { cache: 'no-store' }); if (response.ok) showAccount((await response.json()).user); else showLogin(); }
+    document.querySelector('#login-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const email = document.querySelector('#email').value.trim();
+      const password = document.querySelector('#password').value;
+      error.textContent = '';
+      if (!email || !password) { error.textContent = 'Укажите email и пароль.'; return; }
+      const button = document.querySelector('#login-button'); button.disabled = true;
+      try {
+        const response = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+        const data = await response.json();
+        if (response.ok) { document.querySelector('#password').value = ''; showAccount(data.user); } else error.textContent = data.message;
+      } catch { error.textContent = 'Не удалось связаться с сервером.'; } finally { button.disabled = false; }
+    });
+    document.querySelector('#logout-button').addEventListener('click', async () => {
+      const response = await fetch('/api/logout', { method: 'POST' });
+      if (response.ok) { error.textContent = ''; showLogin(); }
+    });
+    hydrate().catch(() => { showLogin(); error.textContent = 'Не удалось связаться с сервером.'; });
+  </script>
+</body>
+</html>
